@@ -34,6 +34,8 @@ for (const page of pages) {
   ]);
   assert.match(html, /<link rel="icon" href="\/images\/avatar\.png" type="image\/png"/);
   assert.match(html, /<img src="\/images\/avatar\.png"/);
+  assert.match(html, /<canvas id="location-globe"[^>]+aria-hidden="true"/);
+  assert.match(html, /<button[^>]+id="globe-toggle"[^>]+aria-label="/);
   assert.equal((html.match(/data-filter=/g) || []).length, 5);
   const categories = Array.from(html.matchAll(/data-category="([^"]*)" data-project-title=/g), match => match[1]);
   assert.deepEqual(categories, ['platform opensource', 'opensource', 'monitoring', 'delivery']);

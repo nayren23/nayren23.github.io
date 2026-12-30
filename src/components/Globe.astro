@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import type { Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const pause = lang === 'fr' ? 'Mettre le globe en pause' : 'Pause globe';
+const play = lang === 'fr' ? 'Faire tourner le globe' : 'Rotate globe';
+---
+<div class="location-globe">
+  <canvas id="location-globe" width="176" height="176" aria-hidden="true"></canvas>
+  <button
+    id="globe-toggle"
+    class="globe-toggle rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 hover:text-[#9f1239] dark:hover:text-[#fda4af] transition-colors"
+    type="button"
+    aria-label={pause}
+    title={pause}
+    data-pause-label={pause}
+    data-play-label={play}
+    hidden
+  >
+    <span data-globe-pause><Icon name="pause" class="w-3.5 h-3.5" /></span>
+    <span data-globe-play hidden><Icon name="play" class="w-3.5 h-3.5" /></span>
+  </button>
+</div>
+
+<style>
+  .location-globe {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-width: 0;
+    height: 164px;
+    margin-block: 4px 8px;
+  }
+
+  canvas {
+    display: block;
+    width: 164px;
+    height: 164px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .globe-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+
+  .globe-toggle[hidden], .globe-toggle [hidden] {
+    display: none;
+  }
+</style>
+<noscript><style is:inline>.location-globe { display: none !important; }</style></noscript>
+<script>import '../scripts/globe';</script>
