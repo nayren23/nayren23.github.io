@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { translate, type Locale } from '../data/portfolio';
 
 interface Props { lang: Locale }
@@ -7,12 +8,10 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
 
 ---
 <header class="fixed top-4 inset-x-0 z-50 px-4">
-    <nav class="max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-lg shadow-zinc-900/5 dark:shadow-black/40">
+    <nav aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"} class="max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-lg shadow-zinc-900/5 dark:shadow-black/40">
       <!-- Brand -->
-      <a href="#accueil" class="flex items-center gap-2.5 font-display font-bold text-sm tracking-tight group">
-        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#881337] via-[#9f1239] to-[#be123c] flex items-center justify-center text-white text-xs font-mono font-semibold shadow-md shadow-[#9f1239]/30 group-hover:scale-105 transition-transform">
-          RC
-        </span>
+      <a href="#accueil" aria-label="Rayan Chouchane" class="flex items-center gap-2.5 font-display font-bold text-sm tracking-tight group">
+        <img src="/images/avatar.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-white/10 shadow-md shadow-[#9f1239]/30 group-hover:scale-105 transition-transform" />
         <span class="hidden xl:inline">Rayan Chouchane</span>
       </a>
 
@@ -30,19 +29,19 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
       <!-- Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Language Switcher FR / EN -->
-        <a id="lang-toggle" href={lang === "fr" ? "/en/" : "/"} hreflang={lang === "fr" ? "en" : "fr"} aria-label={lang === "fr" ? "Switch to English" : "Passer en français"} class="px-2.5 py-1.5 rounded-full font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100/90 dark:bg-white/5 hover:bg-[#9f1239]/10 dark:hover:bg-[#be123c]/20 border border-zinc-200/80 dark:border-white/10 transition flex items-center gap-1.5">
+        <a id="lang-toggle" href={lang === "fr" ? "/en/" : "/"} hreflang={lang === "fr" ? "en" : "fr"} aria-label={lang === "fr" ? "FR / EN : switch to English" : "FR / EN : passer en français"} class="px-2.5 py-1.5 rounded-full font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100/90 dark:bg-white/5 hover:bg-[#9f1239]/10 dark:hover:bg-[#be123c]/20 border border-zinc-200/80 dark:border-white/10 transition flex items-center gap-1.5">
           <span class={lang === "fr" ? "text-[#9f1239] dark:text-[#fda4af]" : "text-zinc-400 dark:text-zinc-500"}>FR</span><span class="text-zinc-400">/</span><span class={lang === "en" ? "text-[#9f1239] dark:text-[#fda4af]" : "text-zinc-400 dark:text-zinc-500"}>EN</span>
         </a>
 
         <!-- Theme Toggle -->
-        <button id="theme-toggle" aria-label={lang === "fr" ? "Changer de thème" : "Change theme"} class="p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 border border-transparent hover:border-zinc-200 dark:hover:border-white/10 transition">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+        <button id="theme-toggle" type="button" aria-label={lang === "fr" ? "Thème clair" : "Light theme"} aria-pressed="false" class="p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 border border-transparent hover:border-zinc-200 dark:hover:border-white/10 transition">
+          <Icon name="sun" class="w-4 h-4 hidden dark:block text-amber-400" />
+          <Icon name="moon" class="w-4 h-4 block dark:hidden text-zinc-700" />
         </button>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label={lang === "fr" ? "Ouvrir le menu" : "Open menu"} aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 transition">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <button id="mobile-menu-btn" type="button" aria-label={lang === "fr" ? "Ouvrir le menu" : "Open menu"} aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 transition">
+          <Icon name="menu" class="w-5 h-5" />
         </button>
       </div>
     </nav>

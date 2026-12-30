@@ -1,8 +1,3 @@
-import { createIcons, ArrowDownRight, ArrowUpRight, Check, CheckCircle2, Cloud, Copy, Download, ExternalLink, FileDown, FileText, Github, HeartHandshake, Linkedin, Mail, MapPin, Menu, Moon, Send, ShieldCheck, Sun, X, Workflow, GitBranch, Network, Database } from 'lucide';
-
-const icons = { ArrowDownRight, ArrowUpRight, Check, CheckCircle2, Cloud, Copy, Download, ExternalLink, FileDown, FileText, Github, HeartHandshake, Linkedin, Mail, MapPin, Menu, Moon, Send, ShieldCheck, Sun, X, Workflow, GitBranch, Network, Database };
-createIcons({ icons, attrs: { 'aria-hidden': 'true' } });
-
 const root = document.documentElement;
 const fr = root.lang === 'fr';
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -16,15 +11,17 @@ theme?.setAttribute('aria-pressed', String(!root.classList.contains('dark')));
 
 const mobile = byId('mobile-menu');
 const menu = byId<HTMLButtonElement>('mobile-menu-btn');
-function closeMenu() {
+function closeMenu(restoreFocus = false) {
+  const wasOpen = mobile && !mobile.classList.contains('hidden');
   mobile?.classList.add('hidden');
   menu?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus && wasOpen) menu?.focus();
 }
 menu?.addEventListener('click', () => {
   const hidden = mobile?.classList.toggle('hidden');
   menu.setAttribute('aria-expanded', String(!hidden));
 });
-mobile?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+mobile?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu()));
 
 const langLink = byId<HTMLAnchorElement>('lang-toggle');
 langLink?.addEventListener('click', () => { if (location.hash) langLink.hash = location.hash; });
@@ -40,17 +37,48 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
 }
 
-function clock() {
-  const element = byId('live-clock');
-  if (!element) return;
-  const now = new Date();
-  const options: Intl.DateTimeFormatOptions = { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-  element.textContent = now.toLocaleTimeString(fr ? 'fr-FR' : 'en-GB', options) + ' (Paris)';
-  const zone = byId('paris-timezone');
-  if (zone) zone.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', timeZoneName: 'shortOffset' }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value ?? 'Europe/Paris';
+const timeFormatter = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
+  timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit'
+});
+const zoneFormatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', timeZoneName: 'shortOffset' });
+const clockElement = byId('live-clock');
+const footerYear = byId('footer-year');
+const zone = byId('paris-timezone');
+function updateFooterYear(now = new Date()) {
+  const year = String(now.getFullYear());
+  if (footerYear && footerYear.textContent !== year) footerYear.textContent = year;
 }
-clock();
-setInterval(clock, 1000);
+function clock() {
+  const now = new Date();
+  updateFooterYear(now);
+  if (!clockElement) return;
+  clockElement.textContent = timeFormatter.format(now) + ' (Paris)';
+  if (zone) {
+    const offset = zoneFormatter.formatToParts(now).find(p => p.type === 'timeZoneName')?.value ?? 'Europe/Paris';
+    if (zone.textContent !== offset) zone.textContent = offset;
+  }
+}
+let clockVisible = !('IntersectionObserver' in window);
+let clockTimer: ReturnType<typeof setInterval> | undefined;
+function updateClockSchedule() {
+  if (clockTimer !== undefined) clearInterval(clockTimer);
+  if (!document.hidden) {
+    clock();
+    // The second-by-second update is useful only while the clock is in view.
+    if (clockElement && clockVisible) clockTimer = setInterval(clock, 1000);
+  }
+}
+if (clockElement && 'IntersectionObserver' in window) {
+  const clockObserver = new IntersectionObserver(([entry]) => {
+    clockVisible = entry.isIntersecting;
+    updateClockSchedule();
+  });
+  clockObserver.observe(clockElement);
+}
+updateClockSchedule();
+document.addEventListener('visibilitychange', updateClockSchedule);
+// Keep the footer current even if the clock is offscreen at the year rollover.
+setInterval(updateFooterYear, 60_000);
 
 const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
 const panes = document.querySelectorAll<HTMLElement>('.tab-content');
@@ -73,26 +101,31 @@ const cards = document.querySelectorAll<HTMLElement>('.project-card');
 const filters = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
 filters.forEach(filter => filter.addEventListener('click', () => {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
-  cards.forEach(card => { card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter; });
+  const selected = filter.dataset.filter ?? 'all';
+  let count = 0;
+  cards.forEach(card => {
+    const categories = card.dataset.category?.split(' ') ?? [];
+    card.hidden = selected !== 'all' && !categories.includes(selected);
+    if (!card.hidden) count++;
+  });
+  setText('project-filter-status', fr ? `${count} projet(s) affiché(s)` : `${count} project(s) displayed`);
 }));
 
-const projectModal = byId('project-modal');
-const cvModal = byId('cv-modal');
-let activeModal: HTMLElement | null = null;
+const projectModal = byId<HTMLDialogElement>('project-modal');
+const cvModal = byId<HTMLDialogElement>('cv-modal');
+let activeModal: HTMLDialogElement | null = null;
 let returnFocus: HTMLElement | null = null;
-function showModal(modal: HTMLElement | null, trigger: HTMLElement) {
-  if (!modal) return;
+function showModal(modal: HTMLDialogElement | null, trigger: HTMLElement) {
+  if (!modal || modal.open) return;
   returnFocus = trigger;
   activeModal = modal;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  modal.showModal();
   document.body.style.overflow = 'hidden';
-  modal.querySelector<HTMLElement>('button')?.focus();
 }
 function closeModal() {
-  if (!activeModal) return;
-  activeModal.classList.add('hidden');
-  activeModal.classList.remove('flex');
+  activeModal?.close();
+}
+function onModalClosed() {
   document.body.style.overflow = '';
   activeModal = null;
   returnFocus?.focus();
@@ -102,11 +135,24 @@ function setText(id: string, value: string | undefined) {
   const element = byId(id);
   if (element) element.textContent = value ?? '';
 }
-function openProject(card: HTMLElement) {
+function openProject(card: HTMLElement, trigger: HTMLButtonElement) {
   setText('modal-title', card.dataset.projectTitle);
   setText('modal-meta', card.dataset.projectMeta);
   setText('modal-desc', card.dataset.projectDesc);
   setText('modal-contribution', card.dataset.projectContribution);
+  const projectLink = byId<HTMLAnchorElement>('modal-project-link');
+  if (projectLink) {
+    const url = card.dataset.projectUrl;
+    if (url) {
+      projectLink.href = url;
+      projectLink.classList.remove('hidden');
+      projectLink.classList.add('inline-flex');
+    } else {
+      projectLink.removeAttribute('href');
+      projectLink.classList.remove('inline-flex');
+      projectLink.classList.add('hidden');
+    }
+  }
   const stack = byId('modal-stack');
   if (stack) {
     stack.replaceChildren();
@@ -117,26 +163,29 @@ function openProject(card: HTMLElement) {
       stack.appendChild(badge);
     }
   }
-  showModal(projectModal, card);
+  showModal(projectModal, trigger);
 }
 cards.forEach(card => {
-  card.addEventListener('click', () => openProject(card));
-  card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(card); } });
+  const trigger = card.querySelector<HTMLButtonElement>('.project-trigger');
+  trigger?.addEventListener('click', () => openProject(card, trigger));
 });
 byId('close-project-modal')?.addEventListener('click', closeModal);
 byId('close-cv-modal')?.addEventListener('click', closeModal);
 byId('open-cv-btn')?.addEventListener('click', event => showModal(cvModal, event.currentTarget as HTMLElement));
-byId('cv-journey')?.addEventListener('click', () => { closeModal(); byId('parcours')?.scrollIntoView(); });
-[projectModal, cvModal].forEach(modal => modal?.addEventListener('click', event => { if (event.target === modal) closeModal(); }));
+byId('cv-journey')?.addEventListener('click', () => {
+  const journey = byId('parcours');
+  if (journey) {
+    journey.setAttribute('tabindex', '-1');
+    returnFocus = journey;
+  }
+  closeModal();
+});
+[projectModal, cvModal].forEach(modal => {
+  modal?.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+  modal?.addEventListener('close', onModalClosed);
+});
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closeModal(); closeMenu(); }
-  if (event.key !== 'Tab' || !activeModal) return;
-  const focusable = Array.from(activeModal.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]'));
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (!first || !last) return;
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  if (event.key === 'Escape' && !activeModal) closeMenu(true);
 });
 
 const email = 'rayanchouchane23@gmail.com';

@@ -10,20 +10,20 @@ export const i18n = {
     "nav.contact": "Contact",
     "hero.badge": "EFREI Paris • Réseaux & Sécurité",
     "hero.role": "Ingénieur DevSecOps en formation",
-    "hero.subtitle": "Automatisation, infrastructure et sécurité, de la conception à l’exploitation. Disponible pour un CDI à partir de septembre 2027.",
+    "hero.subtitle": "Automatisation et sécurisation des infrastructures et des chaînes CI/CD, de la conception à l’exploitation. À la recherche d’un CDI à partir de septembre 2027.",
     "hero.ctaProjects": "Voir mes projets",
     "hero.ctaCv": "Aperçu du CV",
     "hero.ctaContact": "Me contacter",
     "about.tag": "À propos",
-    "about.title": "Profil & Vision",
-    "about.bio": "En dernière année d’ingénieur Réseaux & Sécurité à l’EFREI, j’associe développement logiciel, systèmes, réseaux et automatisation pour concevoir des infrastructures fiables et sécurisées.",
+    "about.title": "Mon profil",
+    "about.bio": "En dernière année du cursus ingénieur Réseaux & Sécurité à l’EFREI, j’ai évolué du développement logiciel vers les infrastructures. Aujourd’hui, je combine ces deux expériences pour automatiser les déploiements et renforcer la sécurité opérationnelle.",
     "about.locLabel": "Localisation",
     "about.stat1": "Ans d’alternance à l’obtention du diplôme",
     "about.stat2": "TOEIC / 990",
     "about.stat3": "Cycle Ingénieur EFREI",
     "about.passionsTag": "Engagement & passions",
-    "about.passionsTitle": "Bénévolat, sport & escalade",
-    "about.passionsDesc": "Bénévole maraudeur au Secours Populaire Français depuis 2024. Musculation et escalade en dehors du travail.",
+    "about.passionsTitle": "Bénévolat, CTF & sport",
+    "about.passionsDesc": "Bénévole maraudeur au Secours Populaire Français depuis 2024. Trois participations à la Cybernight de l’EFREI (OSINT et Web). Je pratique aussi l’escalade et la musculation.",
     "journey.tag": "Parcours",
     "journey.title": "Expérience & Formation",
     "journey.tabExp": "Expérience",
@@ -37,12 +37,12 @@ export const i18n = {
     "skills.tag": "Stack & Expertise",
     "skills.title": "Technologies & Outils",
     "projects.tag": "Projets",
-    "projects.title": "Réalisations sélectionnées",
+    "projects.title": "Projets et réalisations",
     "projects.githubTitle": "Découvrir mes contributions",
     "projects.githubDesc": "Retrouvez mon profil et mes autres projets sur GitHub.",
     "projects.githubCta": "Explorer mes autres projets sur GitHub",
     "contact.tag": "Contact",
-    "contact.title": "Travaillons ensemble",
+    "contact.title": "Échangeons",
     "contact.emailLabel": "Email direct",
     "contact.copyBtn": "Copier l'email",
     "contact.copiedBtn": "Copié !",
@@ -55,10 +55,10 @@ export const i18n = {
     "contact.formMsg": "Message",
     "contact.formMsgPh": "Parlez-moi de votre projet ou opportunité...",
     "contact.formSubmit": "Ouvrir le brouillon e-mail",
-    "footer.copy": "© 2026 Rayan Chouchane. Tous droits réservés.",
+    "footer.copy": "Rayan Chouchane. Tous droits réservés.",
     "modal.stackLabel": "Stack technique",
-    "modal.github": "Mon profil GitHub",
-    "cv.subtitle": "Profil DevSecOps • CV PDF à intégrer après validation de la version définitive.",
+    "modal.github": "Voir le dépôt GitHub",
+    "cv.subtitle": "En bref : formation, expérience et certification.",
     "cv.line1": "• Formation : EFREI Paris (2024–2027)",
     "cv.line2": "• Alternance : Network Systems (depuis 2022)",
     "cv.line3": "• Certification : CSNA (2026)",
@@ -76,21 +76,21 @@ export const i18n = {
     "nav.projects": "Projects",
     "nav.contact": "Contact",
     "hero.badge": "EFREI Paris • Networks & Security",
-    "hero.role": "DevSecOps Engineer in training",
-    "hero.subtitle": "Infrastructure, automation and security, from design to operations. Available for a full-time position from September 2027.",
+    "hero.role": "DevSecOps Engineering Apprentice",
+    "hero.subtitle": "I automate and secure infrastructure and CI/CD pipelines, from design to operations. Looking for a permanent role from September 2027.",
     "hero.ctaProjects": "View projects",
     "hero.ctaCv": "Resume preview",
     "hero.ctaContact": "Contact me",
     "about.tag": "About",
-    "about.title": "Profile & Vision",
-    "about.bio": "In my final year of an engineering degree in Networks & Security at EFREI, I combine software engineering, systems, networking and automation to build reliable, secure infrastructure.",
+    "about.title": "My profile",
+    "about.bio": "In my final year of the Networks & Security engineering degree at EFREI, I have progressed from software development to infrastructure. Today, I combine both to automate deployments and improve operational security.",
     "about.locLabel": "Location",
     "about.stat1": "Years of apprenticeship by graduation",
     "about.stat2": "TOEIC / 990",
     "about.stat3": "EFREI Engineering Degree",
     "about.passionsTag": "Commitment & interests",
-    "about.passionsTitle": "Volunteering, fitness & climbing",
-    "about.passionsDesc": "Outreach volunteer with Secours Populaire Français since 2024. Weight training and climbing outside work.",
+    "about.passionsTitle": "Volunteering, CTFs & sport",
+    "about.passionsDesc": "Street outreach volunteer with Secours Populaire Français since 2024. Three EFREI Cybernight CTFs (OSINT and Web). I also enjoy climbing and weight training.",
     "journey.tag": "Experience",
     "journey.title": "Experience & Education",
     "journey.tabExp": "Experience",
@@ -104,12 +104,12 @@ export const i18n = {
     "skills.tag": "Stack & Expertise",
     "skills.title": "Technologies & Tools",
     "projects.tag": "Projects",
-    "projects.title": "Selected works",
+    "projects.title": "Selected projects",
     "projects.githubTitle": "Discover my contributions",
     "projects.githubDesc": "Find my profile and other projects on GitHub.",
     "projects.githubCta": "Explore my other projects on GitHub",
     "contact.tag": "Contact",
-    "contact.title": "Let's work together",
+    "contact.title": "Let's connect",
     "contact.emailLabel": "Direct email",
     "contact.copyBtn": "Copy email",
     "contact.copiedBtn": "Copied!",
@@ -122,10 +122,10 @@ export const i18n = {
     "contact.formMsg": "Message",
     "contact.formMsgPh": "Tell me about your project or opportunity...",
     "contact.formSubmit": "Open email draft",
-    "footer.copy": "© 2026 Rayan Chouchane. All rights reserved.",
+    "footer.copy": "Rayan Chouchane. All rights reserved.",
     "modal.stackLabel": "Tech stack",
-    "modal.github": "My GitHub profile",
-    "cv.subtitle": "DevSecOps profile • PDF resume will be added after final validation.",
+    "modal.github": "View GitHub repository",
+    "cv.subtitle": "At a glance: education, experience and certification.",
     "cv.line1": "• Education: EFREI Paris (2024–2027)",
     "cv.line2": "• Apprenticeship: Network Systems (since 2022)",
     "cv.line3": "• Certification: CSNA (2026)",
@@ -142,21 +142,21 @@ export const experienceData = {
       "role": "Apprenti Ingénieur Systèmes, Réseaux & Sécurité",
       "period": "2024 – Aujourd’hui",
       "org": "Network Systems",
-      "desc": "Modernisation d’infrastructures, automatisation Ansible, industrialisation CI/CD et supervision de sécurité.",
+      "desc": "Modernisation et sécurisation d’infrastructures, automatisation avec Ansible et pipelines CI/CD Jenkins. Lors d’une migration, le provisionnement a été ramené de plusieurs heures à moins de 10 minutes. Supervision de sécurité avec Wazuh.",
       "active": true
     },
     {
       "role": "Apprenti Développeur & Technicien Systèmes / Réseaux",
       "period": "2022 – 2024",
       "org": "Network Systems",
-      "desc": "Développement applicatif, workflows Git, tests unitaires et administration systèmes et réseaux.",
+      "desc": "Développement d’applications métier, amélioration des workflows Git et automatisation des tests avec PHPUnit. Administration Linux et Windows, réseaux et résolution d’incidents.",
       "active": false
     },
     {
       "role": "Bénévole maraudeur",
       "period": "2024 – Aujourd’hui",
       "org": "Secours Populaire Français",
-      "desc": "Engagement de terrain et initiative du projet open source SPop.",
+      "desc": "Engagement sur le terrain auprès de personnes en situation de précarité et lancement du projet collaboratif SPop.",
       "active": true
     }
   ],
@@ -165,21 +165,21 @@ export const experienceData = {
       "role": "Apprentice Systems, Networks & Security Engineer",
       "period": "2024 – Present",
       "org": "Network Systems",
-      "desc": "Infrastructure modernization, Ansible automation, CI/CD industrialization and security monitoring.",
+      "desc": "Infrastructure modernization and security, Ansible automation and Jenkins CI/CD pipelines. During a migration, provisioning time was reduced from several hours to under 10 minutes. Security monitoring with Wazuh.",
       "active": true
     },
     {
       "role": "Apprentice Developer & Systems / Network Technician",
       "period": "2022 – 2024",
       "org": "Network Systems",
-      "desc": "Application development, Git workflows, unit tests and system and network administration.",
+      "desc": "Business application development, Git workflow improvements and automated unit testing with PHPUnit. Linux and Windows administration, networking and troubleshooting.",
       "active": false
     },
     {
       "role": "Outreach Volunteer",
       "period": "2024 – Present",
       "org": "Secours Populaire Français",
-      "desc": "Field volunteering and initiation of the SPop open-source project.",
+      "desc": "Street outreach to support people in vulnerable situations and initiation of the collaborative SPop project.",
       "active": true
     }
   ]
@@ -191,7 +191,7 @@ export const formationData = {
       "role": "Diplôme d’ingénieur Réseaux & Sécurité (apprentissage)",
       "period": "2024 – 2027",
       "org": "EFREI Paris",
-      "desc": "Délégué de promotion (2 ans). Séjour linguistique en Malaisie (2026).",
+      "desc": "Délégué de promotion pendant deux ans. Séjour linguistique de trois mois en Malaisie (2026).",
       "active": true
     },
     {
@@ -204,14 +204,14 @@ export const formationData = {
   ],
   "en": [
     {
-      "role": "Engineering Degree — Networks & Security (Apprenticeship)",
+      "role": "Engineering Degree in Networks & Security (Apprenticeship)",
       "period": "2024 – 2027",
       "org": "EFREI Paris",
-      "desc": "Class representative (2 years). Language immersion in Malaysia (2026).",
+      "desc": "Class representative for two years. Three-month language immersion in Malaysia (2026).",
       "active": true
     },
     {
-      "role": "Bachelor of Technology in Computer Science (BUT)",
+      "role": "University Bachelor of Technology in Computer Science (BUT)",
       "period": "2021 – 2024",
       "org": "IUT de Montreuil",
       "desc": "Software engineering track. Treasurer of BE2IM computer science student association.",
@@ -223,7 +223,8 @@ export const formationData = {
 export const projectsData = [
   {
     "title": "KuberWeaver",
-    "categoryId": "platform",
+    "repositoryUrl": "https://github.com/KuberWeaver/kuberweaver",
+    "categoryIds": ["platform", "opensource"],
     "period": {
       "fr": "Nov. 2026 – Présent",
       "en": "Nov. 2026 – Present"
@@ -237,25 +238,26 @@ export const projectsData = [
       "en": "In development"
     },
     "description": {
-      "fr": "Plateforme interne auto-hébergée pour automatiser et gouverner le provisionnement d’infrastructures.",
-      "en": "Self-hosted internal developer platform for automated, governed infrastructure provisioning."
+      "fr": "Plateforme interne open source pour provisionner des environnements temporaires en libre-service, avec validation et traçabilité.",
+      "en": "Open-source, self-hosted internal developer platform for provisioning temporary environments with approval and traceability."
     },
     "contribution": {
-      "fr": "Référent DevSecOps du projet d’ingénierie en équipe. Contribution à la conception de la plateforme, aux contrôles de sécurité et à l’industrialisation de la CI/CD.",
-      "en": "DevSecOps lead in a team engineering project. Contribution to platform design, security controls and CI/CD industrialization."
+      "fr": "Référent DevSecOps au sein d’une équipe de six. Je travaille sur la conception des contrôles de sécurité et la CI/CD. L’objectif du projet est de n’exécuter que des plans de déploiement approuvés et de tracer leurs résultats.",
+      "en": "DevSecOps lead in a six-person engineering team. I work on security control design and CI/CD. The project aims to execute only approved deployment plans and record their outcomes."
     },
     "stack": [
       "OpenTofu",
       "Ansible",
-      "FastAPI",
-      "PostgreSQL",
+      "GitHub Actions",
       "OpenBao",
-      "GitHub Actions"
+      "FastAPI",
+      "PostgreSQL"
     ]
   },
   {
     "title": "SPop",
-    "categoryId": "opensource",
+    "repositoryUrl": "https://github.com/SPop-FR/SPop",
+    "categoryIds": ["opensource"],
     "period": {
       "fr": "Juil. 2026 – Présent",
       "en": "Jul. 2026 – Present"
@@ -269,25 +271,26 @@ export const projectsData = [
       "en": "In development"
     },
     "description": {
-      "fr": "Application open source de gestion des maraudes, intégrant la protection des données et la gestion des accès.",
-      "en": "Open-source application for outreach management, with data protection and access management."
+      "fr": "Application open source en développement pour faciliter la gestion des maraudes du Secours Populaire Français.",
+      "en": "Open-source application in development to support the management of street outreach activities for Secours Populaire Français."
     },
     "contribution": {
-      "fr": "Initiation du projet et développement collaboratif pour le Secours Populaire Français : minimisation des données, contrôle des accès et traçabilité.",
-      "en": "Project initiation and collaborative development for Secours Populaire Français: data minimization, access control and traceability."
+      "fr": "J’ai initié le projet et participe à son développement en équipe. Nous travaillons sur le contrôle des accès avec Keycloak, la minimisation des données et la traçabilité.",
+      "en": "I initiated the project and contribute to its collaborative development. We are working on access control with Keycloak, data minimization and traceability."
     },
     "stack": [
       "Angular",
       "FastAPI",
-      "PostgreSQL",
       "Keycloak",
+      "PostgreSQL",
       "Docker"
     ]
   },
   {
     "title": "Supervision énergétique PUE",
+    "repositoryUrl": null,
     "titleEn": "PUE energy monitoring",
-    "categoryId": "monitoring",
+    "categoryIds": ["monitoring"],
     "period": {
       "fr": "Oct. 2025",
       "en": "Oct. 2025"
@@ -301,12 +304,12 @@ export const projectsData = [
       "en": "Winner"
     },
     "description": {
-      "fr": "Prototype de supervision énergétique, vainqueur du hackathon EFREI x TRINAPS.",
-      "en": "Energy monitoring prototype, winner of the EFREI x TRINAPS hackathon."
+      "fr": "Prototype de mesure en temps réel du PUE, indicateur d’efficacité énergétique d’un datacenter. Vainqueur du hackathon EFREI x TRINAPS.",
+      "en": "Prototype for real-time measurement of data center energy efficiency (PUE). Winner of the EFREI x TRINAPS hackathon."
     },
     "contribution": {
-      "fr": "Prototype réalisé en 72 heures et retenu pour déploiement, avec acquisition Modbus et visualisation des indicateurs de performance énergétique.",
-      "en": "Prototype built in 72 hours and selected for deployment, using Modbus data acquisition and energy-efficiency indicator visualization."
+      "fr": "Prototype réalisé en équipe en 72 heures et retenu pour déploiement : acquisition des mesures via Modbus, collecte avec Prometheus et visualisation dans Grafana.",
+      "en": "Built as a team in 72 hours and selected for deployment: Modbus data acquisition, Prometheus metrics collection and Grafana dashboards."
     },
     "stack": [
       "Modbus",
@@ -316,7 +319,8 @@ export const projectsData = [
   },
   {
     "title": "UniRide",
-    "categoryId": "delivery",
+    "repositoryUrl": "https://github.com/nayren23/UniRide-DEPLOYMENT",
+    "categoryIds": ["delivery"],
     "period": {
       "fr": "2021 – 2024",
       "en": "2021 – 2024"
@@ -334,15 +338,16 @@ export const projectsData = [
       "en": "Student carpooling application developed for a partner university."
     },
     "contribution": {
-      "fr": "Développement full-stack et prise en charge de la CI/CD et du déploiement avec GitHub Actions et Docker Compose. Démonstration publique prévue avec des données fictives.",
-      "en": "Full-stack development and ownership of CI/CD and deployment using GitHub Actions and Docker Compose. A public demo with synthetic data is planned."
+      "fr": "Développement full-stack en équipe et prise en charge de la CI/CD avec GitHub Actions et du déploiement avec Docker Compose. Une démonstration publique avec des données fictives est prévue.",
+      "en": "Full-stack development in a team, with responsibility for CI/CD using GitHub Actions and deployment using Docker Compose. A public demo with synthetic data is planned."
     },
     "stack": [
+      "Docker Compose",
+      "GitHub Actions",
       "Angular",
       "Flask",
-      "Docker",
-      "Docker Compose",
-      "GitHub Actions"
+      "PostgreSQL",
+      "Redis"
     ]
   }
 ];
@@ -378,21 +383,6 @@ export const filterKeys = [
 export const skillsData = [
   {
     "category": {
-      "fr": "Cloud & virtualisation",
-      "en": "Cloud & virtualization"
-    },
-    "icon": "cloud",
-    "items": [
-      "AWS",
-      "Docker",
-      "Kubernetes",
-      "Hyper-V",
-      "VMware ESXi",
-      "Cloudflare"
-    ]
-  },
-  {
-    "category": {
       "fr": "Automatisation & IaC",
       "en": "Automation & IaC"
     },
@@ -417,7 +407,23 @@ export const skillsData = [
       "Trivy",
       "pytest",
       "PHPUnit",
-      "Hadolint"
+      "Hadolint",
+      "GHCR"
+    ]
+  },
+  {
+    "category": {
+      "fr": "Cloud & virtualisation",
+      "en": "Cloud & virtualization"
+    },
+    "icon": "cloud",
+    "items": [
+      "AWS",
+      "Docker / Compose",
+      "Kubernetes",
+      "Hyper-V",
+      "VMware ESXi",
+      "Cloudflare"
     ]
   },
   {
@@ -427,12 +433,12 @@ export const skillsData = [
     },
     "icon": "network",
     "items": [
-      "Linux",
-      "Debian",
+      "Linux (Debian, Ubuntu)",
       "Windows",
       "pfSense",
       "IPsec",
-      "Active Directory"
+      "Active Directory / LDAP",
+      "Apache"
     ]
   },
   {

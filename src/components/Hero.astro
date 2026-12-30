@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { translate, type Locale } from '../data/portfolio';
 
 interface Props { lang: Locale }
@@ -27,16 +28,16 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
         <a href="#projets" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#be123c] text-white font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#9f1239]/25 dark:shadow-[#be123c]/25">
           <span >{t("hero.ctaProjects")}</span>
-          <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          <Icon name="arrow-down-right" class="w-4 h-4" />
         </a>
 
-        <button id="open-cv-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/90 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 hover:border-[#be123c]/50 dark:hover:border-[#fb7185]/40 font-semibold text-sm transition backdrop-blur-md shadow-sm hover:shadow-[#9f1239]/15">
-          <i data-lucide="file-text" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]"></i>
+        <button id="open-cv-btn" type="button" aria-haspopup="dialog" aria-controls="cv-modal" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/90 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 hover:border-[#be123c]/50 dark:hover:border-[#fb7185]/40 font-semibold text-sm transition backdrop-blur-md shadow-sm hover:shadow-[#9f1239]/15">
+          <Icon name="file-text" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]" />
           <span >{t("hero.ctaCv")}</span>
         </button>
 
         <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/5 font-medium text-sm transition">
-          <i data-lucide="mail" class="w-4 h-4"></i>
+          <Icon name="mail" class="w-4 h-4" />
           <span >{t("hero.ctaContact")}</span>
         </a>
       </div>

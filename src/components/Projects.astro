@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { translate, type Locale } from '../data/portfolio';
 import { projectsData, filterKeys } from '../data/portfolio';
 interface Props { lang: Locale }
@@ -14,14 +15,17 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
         </div>
 
         <!-- Category Filters -->
-        <div id="project-filters" class="flex flex-wrap gap-2">{filterKeys.map(f => <button type="button" data-filter={f.id} aria-pressed={f.id === "all" ? "true" : "false"} class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition bg-zinc-200/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">{f[lang]}</button>)}</div>
+        <div id="project-filters" role="group" aria-label={lang === "fr" ? "Filtrer les projets" : "Filter projects"} class="flex flex-wrap gap-2">{filterKeys.map(f => <button type="button" data-filter={f.id} aria-controls="projects-grid" aria-pressed={f.id === "all" ? "true" : "false"} class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition bg-zinc-200/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">{f[lang]}</button>)}</div>
       </div>
+
+      <p id="project-filter-status" class="sr-only" role="status"></p>
 
       <!-- Projects Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">{projectsData.map(p => (
-  <article role="button" tabindex="0" aria-haspopup="dialog" data-category={p.categoryId} data-project-title={lang === "en" && p.titleEn ? p.titleEn : p.title} data-project-meta={p.period[lang]+" • "+p.category[lang]+" • "+p.status[lang]} data-project-desc={p.description[lang]} data-project-contribution={p.contribution[lang]} data-project-stack={JSON.stringify(p.stack)} class="project-card cursor-pointer bento-card group p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/45 flex flex-col justify-between">
-    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#881337]/10 dark:bg-[#9f1239]/25 text-[#9f1239] dark:text-[#fda4af] border border-[#be123c]/20">{p.category[lang]}</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-[#be123c] dark:group-hover:text-[#fb7185] transition"></i></div><h3 class="font-display text-lg font-bold mb-1">{lang === "en" && p.titleEn ? p.titleEn : p.title}</h3><p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mb-3">{p.period[lang]} • {p.status[lang]}</p><p class="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-4">{p.description[lang]}</p></div>
-    <div class="flex flex-wrap gap-1.5">{p.stack.slice(0,3).map(item => <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300">{item}</span>)}{p.stack.length > 3 && <span class="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-400">+{p.stack.length - 3}</span>}</div>
+  <article data-category={p.categoryIds.join(" ")} data-project-title={lang === "en" && p.titleEn ? p.titleEn : p.title} data-project-meta={p.period[lang]+" • "+p.category[lang]+(p.categoryIds[0] !== "opensource" && p.categoryIds.includes("opensource") ? " • Open source" : "")+" • "+p.status[lang]} data-project-desc={p.description[lang]} data-project-contribution={p.contribution[lang]} data-project-stack={JSON.stringify(p.stack)} data-project-url={p.repositoryUrl} class="project-card relative cursor-pointer bento-card group p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/45 flex flex-col justify-between">
+    <button type="button" class="project-trigger absolute inset-0 z-10 rounded-2xl cursor-pointer" aria-haspopup="dialog" aria-controls="project-modal" aria-label={`${lang === "fr" ? "Voir le projet" : "View project"} ${lang === "en" && p.titleEn ? p.titleEn : p.title}`}></button>
+    <div><div class="flex items-center justify-between gap-2 mb-3"><div class="flex flex-wrap gap-1.5"><span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#881337]/10 dark:bg-[#9f1239]/25 text-[#9f1239] dark:text-[#fda4af] border border-[#be123c]/20">{p.category[lang]}</span>{p.categoryIds[0] !== "opensource" && p.categoryIds.includes("opensource") && <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-white/10">Open source</span>}</div><Icon name="arrow-up-right" class="w-4 h-4 shrink-0 text-zinc-400 group-hover:text-[#be123c] dark:group-hover:text-[#fb7185] transition" /></div><h3 class="font-display text-lg font-bold mb-1">{lang === "en" && p.titleEn ? p.titleEn : p.title}</h3><p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mb-3">{p.period[lang]} • {p.status[lang]}</p><p class="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-4">{p.description[lang]}</p></div>
+    <div class="flex flex-wrap gap-1.5">{p.stack.slice(0,3).map(item => <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300">{item}</span>)}{p.stack.length > 3 && <span class="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-600 dark:text-zinc-400">+{p.stack.length - 3}</span>}</div>
   </article>
 ))}</div>
 
@@ -29,7 +33,7 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
       <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-[#881337]/10 via-[#9f1239]/5 to-transparent border border-[#be123c]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3 text-center sm:text-left">
           <div class="p-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950">
-            <i data-lucide="github" class="w-5 h-5"></i>
+            <Icon name="github" class="w-5 h-5" />
           </div>
           <div>
             <p  class="font-display font-bold text-sm sm:text-base">{t("projects.githubTitle")}</p>
@@ -38,7 +42,7 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
         </div>
         <a href="https://github.com/nayren23" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold text-xs sm:text-sm hover:opacity-90 transition shrink-0">
           <span >{t("projects.githubCta")}</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <Icon name="external-link" class="w-3.5 h-3.5" />
         </a>
       </div>
     </section>

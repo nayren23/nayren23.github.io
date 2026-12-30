@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { translate, type Locale } from '../data/portfolio';
 
 interface Props { lang: Locale }
@@ -16,7 +17,7 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
         <!-- Carte Bio -->
         <div class="md:col-span-8 bento-card p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40 dark:hover:border-[#fb7185]/35">
           <div class="w-10 h-10 rounded-xl bg-[#881337]/10 dark:bg-[#9f1239]/25 border border-[#be123c]/20 flex items-center justify-center text-[#9f1239] dark:text-[#fda4af] mb-5">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <Icon name="shield-check" class="w-5 h-5" />
           </div>
           <h2  class="font-display text-xl sm:text-2xl font-bold mb-3">{t("about.title")}</h2>
           <p  class="text-zinc-600 dark:text-zinc-300 leading-relaxed text-sm sm:text-base">{t("about.bio")}</p>
@@ -26,7 +27,7 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
         <div class="md:col-span-4 bento-card p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40 dark:hover:border-[#fb7185]/35 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-6">
             <div class="w-10 h-10 rounded-xl bg-[#881337]/10 dark:bg-[#9f1239]/25 border border-[#be123c]/20 flex items-center justify-center text-[#9f1239] dark:text-[#fda4af]">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
+              <Icon name="map-pin" class="w-5 h-5" />
             </div>
             <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400">
               <span id="paris-timezone">Europe/Paris</span>
@@ -60,7 +61,7 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
         <!-- Carte Passions -->
         <div class="md:col-span-5 bento-card p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40 dark:hover:border-[#fb7185]/35 flex flex-col justify-between">
           <div class="flex items-center gap-2 mb-3">
-            <i data-lucide="heart-handshake" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]"></i>
+            <Icon name="heart-handshake" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]" />
             <span  class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{t("about.passionsTag")}</span>
           </div>
           <h3  class="font-display text-lg font-bold mb-1">{t("about.passionsTitle")}</h3>

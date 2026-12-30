@@ -1,0 +1,19 @@
+---
+import { icons, type IconNode } from 'lucide';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+const key = name.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+const icon: IconNode | undefined = icons[key as keyof typeof icons];
+if (!icon) throw new Error(`Unknown Lucide icon: ${name}`);
+const [, attributes, children = []] = icon;
+---
+<svg {...attributes} class={`lucide lucide-${name} ${className}`} aria-hidden="true" focusable="false">
+  {children.map(([tag, attrs]) => {
+    const Element = tag as 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon' | 'ellipse';
+    return <Element {...attrs} />;
+  })}
+</svg>

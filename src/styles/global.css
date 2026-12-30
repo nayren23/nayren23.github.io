@@ -55,6 +55,11 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } .js-reveal .reveal { opacity: 1 !important; transform: none !important; } }
   
-:focus-visible { outline: 2px solid #fb7185; outline-offset: 3px; }
-.filter-btn[aria-pressed="true"] { @apply bg-[#9f1239] text-white dark:bg-[#be123c] shadow-sm; }
+/* The dark text utility must not override the active filter's foreground. */
+:focus-visible { outline: 2px solid #9f1239; outline-offset: 3px; }
+.dark :focus-visible { outline-color: #fb7185; }
+.filter-btn[aria-pressed="true"] { @apply bg-[#9f1239] text-white dark:bg-[#be123c] dark:text-white shadow-sm; }
+.js-reveal .reveal:focus-within { opacity: 1; transform: none; }
+.portfolio-dialog[open] { display: flex; align-items: center; justify-content: center; }
+.portfolio-dialog::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(4px); }
 .project-card[hidden] { display: none; }

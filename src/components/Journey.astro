@@ -15,8 +15,8 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
 
         <!-- Tabs -->
         <div class="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 self-start">
-          <button data-tab="experience" aria-pressed="true"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm">{t("journey.tabExp")}</button>
-          <button data-tab="formation" aria-pressed="false"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">{t("journey.tabEdu")}</button>
+          <button type="button" data-tab="experience" aria-controls="tab-experience" aria-pressed="true"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm">{t("journey.tabExp")}</button>
+          <button type="button" data-tab="formation" aria-controls="tab-formation" aria-pressed="false"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">{t("journey.tabEdu")}</button>
         </div>
       </div>
 
