@@ -20,6 +20,7 @@ export const i18n = {
     "about.locLabel": "Localisation",
     "about.stat1": "Ans d’alternance à l’obtention du diplôme",
     "about.stat2": "TOEIC / 990",
+    "about.toeicDetails": "Voir le résultat TOEIC",
     "about.stat3": "Cycle Ingénieur EFREI",
     "about.passionsTag": "Engagement & passions",
     "about.passionsTitle": "Bénévolat, CTF & sport",
@@ -29,7 +30,17 @@ export const i18n = {
     "journey.tabExp": "Expérience",
     "journey.tabEdu": "Formation",
     "certs.tag": "Certifications",
-    "certs.title": "Cloud & Cybersécurité",
+    "certs.title": "Cloud, cybersécurité & anglais",
+    "certs.toeic.title": "TOEIC Listening & Reading",
+    "certs.toeic.status": "Score attesté",
+    "certs.toeic.testDate": "Test passé le",
+    "certs.toeic.validUntil": "Validité jusqu’au",
+    "certs.toeic.request": "Demander l’attestation",
+    "certs.toeic.verify": "Voir l’attestation",
+    "certs.toeic.requestSubject": "Demande d’attestation TOEIC",
+    "certs.csna.request": "Demander le certificat",
+    "certs.csna.requestSubject": "Demande de certificat CSNA",
+    "certs.newTab": " (nouvel onglet)",
     "certs.aws.badgeStatus": "SAA-C03",
     "certs.aws.status": "En préparation",
     "certs.aws.desc": "Préparation à la certification AWS Solutions Architect – Associate (SAA-C03). Étude de la conception d’architectures cloud, de la résilience, de la sécurité et des coûts.",
@@ -89,6 +100,7 @@ export const i18n = {
     "about.locLabel": "Location",
     "about.stat1": "Years of apprenticeship by graduation",
     "about.stat2": "TOEIC / 990",
+    "about.toeicDetails": "View TOEIC result",
     "about.stat3": "EFREI Engineering Degree",
     "about.passionsTag": "Commitment & interests",
     "about.passionsTitle": "Volunteering, CTFs & sport",
@@ -98,7 +110,17 @@ export const i18n = {
     "journey.tabExp": "Experience",
     "journey.tabEdu": "Education",
     "certs.tag": "Certifications",
-    "certs.title": "Cloud & Cybersecurity",
+    "certs.title": "Cloud, cybersecurity & English",
+    "certs.toeic.title": "TOEIC Listening & Reading",
+    "certs.toeic.status": "Certified score",
+    "certs.toeic.testDate": "Test taken on",
+    "certs.toeic.validUntil": "Valid until",
+    "certs.toeic.request": "Request score report",
+    "certs.toeic.verify": "View score report",
+    "certs.toeic.requestSubject": "TOEIC score report request",
+    "certs.csna.request": "Request certificate",
+    "certs.csna.requestSubject": "CSNA certificate request",
+    "certs.newTab": " (opens in a new tab)",
     "certs.aws.badgeStatus": "SAA-C03",
     "certs.aws.status": "In preparation",
     "certs.aws.desc": "Preparing for the AWS Solutions Architect – Associate (SAA-C03) certification, studying cloud architecture, resilience, security and cost optimization.",
@@ -138,6 +160,22 @@ export const i18n = {
     "certs.csna.desc": "Certification earned in 2026, focused on network administration and security.",
     "contact.formNote": "This form opens your mail application without sending a message automatically."
   }
+};
+
+// TOEIC score report confirmed by ETS Global, taken and valid through these dates.
+export const toeicData: {
+  score: number;
+  maxScore: number;
+  testDate: string;
+  validUntil: string;
+  verificationUrl: string | null;
+} = {
+  score: 850,
+  maxScore: 990,
+  testDate: "2026-10-24",
+  validUntil: "2028-10-24",
+  // The issuer's personal report includes the candidate's date of birth.
+  verificationUrl: null,
 };
 
 export const experienceData = {

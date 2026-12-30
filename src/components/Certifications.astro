@@ -1,10 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import { translate, type Locale } from '../data/portfolio';
-import { awsDomainsData } from '../data/portfolio';
+import { awsDomainsData, toeicData } from '../data/portfolio';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+const formatDate = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
+const testDate = formatDate.format(new Date(toeicData.testDate));
+const validUntil = formatDate.format(new Date(toeicData.validUntil));
+const requestProof = (subject: string) => `mailto:rayanchouchane23@gmail.com?subject=${encodeURIComponent(subject)}`;
+const proofLinkClass = "inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-white/10 px-3 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:border-[#be123c]/40 hover:text-[#9f1239] dark:hover:text-[#fda4af] transition-colors";
+
 
 ---
 <section id="certifications" class="reveal scroll-mt-28">
@@ -28,9 +34,48 @@ const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
               <span class="inline-flex items-center gap-1.5 font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25"><Icon name="check-circle-2" class="w-3.5 h-3.5" /><span >{t("certs.csna.status")}</span></span></div>
               <p  class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">{t("certs.csna.desc")}</p>
               <div class="flex flex-wrap gap-2"><span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">Firewall</span><span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">VPN</span><span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">Network Security</span></div>
+              <a id="csna-proof" href={requestProof(t("certs.csna.requestSubject"))} class={proofLinkClass}>
+                <Icon name="mail" class="w-4 h-4" />{t("certs.csna.request")}
+              </a>
             </div>
           </div>
         </div>
+        <!-- TOEIC language proficiency -->
+        <div id="toeic" class="scroll-mt-28 bento-card p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-zinc-900/65 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/50 dark:hover:border-[#fb7185]/40">
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="shrink-0 flex md:flex-col items-center gap-4 md:gap-3">
+              <div class="w-36 h-24 rounded-xl bg-white border border-zinc-200 dark:border-zinc-700 flex flex-col items-center justify-center gap-1">
+                <span class="text-xs font-mono font-medium text-zinc-500">TOEIC</span>
+                <span class="font-display text-2xl font-extrabold tracking-tight text-[#9f1239]">{toeicData.score}<span class="text-sm font-semibold text-zinc-500">/{toeicData.maxScore}</span></span>
+              </div>
+            </div>
+            <div class="flex-1 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p class="font-mono text-xs text-[#9f1239] dark:text-[#fda4af] mb-1">ETS Global</p>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight">{t("certs.toeic.title")}</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                  <Icon name="check-circle-2" class="w-3.5 h-3.5" />{t("certs.toeic.status")}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+                <p>{t("certs.toeic.testDate")} <time datetime={toeicData.testDate} class="font-medium text-zinc-900 dark:text-zinc-100">{testDate}</time></p>
+                <p>{t("certs.toeic.validUntil")} <time datetime={toeicData.validUntil} class="font-medium text-zinc-900 dark:text-zinc-100">{validUntil}</time></p>
+              </div>
+              {toeicData.verificationUrl ? (
+                <a id="toeic-proof" href={toeicData.verificationUrl} target="_blank" rel="noopener noreferrer" class={proofLinkClass}>
+                  <Icon name="external-link" class="w-4 h-4" />{t("certs.toeic.verify")}<span class="sr-only">{t("certs.newTab")}</span>
+                </a>
+              ) : (
+                <a id="toeic-proof" href={requestProof(t("certs.toeic.requestSubject"))} class={proofLinkClass}>
+                  <Icon name="mail" class="w-4 h-4" />{t("certs.toeic.request")}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
         <!-- AWS SAA-C03 — in preparation -->
         <div class="relative overflow-hidden bento-card p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-zinc-900/65 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/50 dark:hover:border-[#fb7185]/40">
 

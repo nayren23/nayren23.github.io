@@ -42,6 +42,11 @@ for (const page of pages) {
   assert.deepEqual(categories, ['platform opensource', 'opensource', 'monitoring', 'delivery']);
   assert.match(html, /<img src="\/images\/certifications\/stormshield\.png"/);
   assert.ok(html.includes('Certified Stormshield Network Administrator (CSNA)'));
+  assert.ok(html.includes('TOEIC Listening &amp; Reading'));
+  assert.ok(html.includes('href="#toeic"'));
+  assert.match(html, /id="toeic-proof" href="(?:mailto:|https:\/\/www\.etsglobal\.org\/)/);
+  assert.match(html, /id="csna-proof" href="mailto:/);
+  assert.ok(html.includes('datetime="2026-10-24"') && html.includes('datetime="2028-10-24"'));
   assert.match(html, /id="footer-year">\d{4}<\/span>/);
   assert.ok(html.includes('Cybernight'));
   assert.ok(!html.includes('cdn.tailwindcss.com') && !html.includes('unpkg.com') && !html.includes('fonts.googleapis.com'));
