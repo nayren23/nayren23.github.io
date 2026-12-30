@@ -292,7 +292,7 @@ export const projectsData = [
   },
   {
     "title": "Supervision énergétique PUE",
-    "repositoryUrl": null,
+    "repositoryUrl": "https://github.com/nayren23/one-pue",
     "titleEn": "PUE energy monitoring",
     "categoryIds": ["monitoring"],
     "period": {
