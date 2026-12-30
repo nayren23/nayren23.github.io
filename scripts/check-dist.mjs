@@ -42,6 +42,31 @@ for (const page of pages) {
   assert.deepEqual(categories, ['platform opensource', 'opensource', 'monitoring', 'delivery']);
   assert.match(html, /<img src="\/images\/certifications\/stormshield\.png"/);
   assert.ok(html.includes('Certified Stormshield Network Administrator (CSNA)'));
+  assert.ok(html.includes('TOEIC Listening &amp; Reading'));
+  assert.ok(html.includes('href="#toeic"'));
+  for (const id of ['csna', 'toeic', 'aws']) {
+    assert.ok(html.includes(`<article id="${id}" aria-labelledby="${id}-title"`));
+    assert.ok(html.includes(`id="${id}-domains"`));
+  }
+  assert.match(html, /id="csna-score"[^>]*>95%<\/dd>/);
+  assert.match(html, /id="toeic-score"[^>]*>850\/990<\/dd>/);
+  assert.ok(!html.includes('id="aws-score"') && !html.includes('id="aws-proof"'));
+  assert.ok(html.includes(page.lang === 'fr' ? 'Évaluation standardisée de l’anglais' : 'Standardized assessment of English proficiency'));
+  assert.match(html, /id="toeic-proof" href="(?:mailto:|https:\/\/www\.etsglobal\.org\/)/);
+  assert.match(html, /id="csna-proof" href="\/documents\/csna\.pdf" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /<img src="\/images\/certifications\/ets-global\.svg" alt="ETS Global"/);
+  assert.ok(html.includes('datetime="2029-01-09"'));
+  assert.ok(html.includes('datetime="2026-01-09"'));
+  const earnedLabel = page.lang === 'fr' ? 'Obtention' : 'Earned';
+  assert.equal((html.match(new RegExp('>' + earnedLabel + '</dt>', 'g')) || []).length, 2);
+  assert.ok(!html.includes('Test passé le') && !html.includes('Test taken on'));
+  const earnedStatus = page.lang === 'fr' ? 'Obtenu' : 'Earned';
+  const inProgressStatus = page.lang === 'fr' ? 'En préparation' : 'In preparation';
+  const certSection = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('</section>', html.indexOf('<section id="certifications"')));
+  assert.equal((certSection.match(new RegExp(earnedStatus + '\\s*</span>', 'g')) || []).length, 2);
+  assert.equal((certSection.match(new RegExp(inProgressStatus + '\\s*</span>', 'g')) || []).length, 1);
+  assert.ok(!certSection.includes('Score attesté') && !certSection.includes('Certified score'));
+  assert.ok(html.includes('datetime="2026-10-24"') && html.includes('datetime="2028-10-24"'));
   assert.match(html, /id="footer-year">\d{4}<\/span>/);
   assert.ok(html.includes('Cybernight'));
   assert.ok(!html.includes('cdn.tailwindcss.com') && !html.includes('unpkg.com') && !html.includes('fonts.googleapis.com'));
@@ -49,7 +74,7 @@ for (const page of pages) {
   for (const [, url] of html.matchAll(/(?:src|href)="(\/_astro\/[^"]+)"/g)) await access('dist' + url);
   console.log('Verified:', page.path);
 }
-for (const file of ['CNAME', 'robots.txt', 'sitemap.xml', 'images/avatar.png', 'images/certifications/stormshield.png', 'images/social/fr.jpg', 'images/social/en.jpg']) await access('dist/' + file);
+for (const file of ['CNAME', 'robots.txt', 'sitemap.xml', 'images/avatar.png', 'images/certifications/stormshield.png', 'images/certifications/ets-global.svg', 'documents/csna.pdf', 'images/social/fr.jpg', 'images/social/en.jpg']) await access('dist/' + file);
 const avatar = await stat('dist/images/avatar.png');
 if (avatar.size > 200 * 1024) console.warn('Avatar exceeds 200 KiB; consider exporting a smaller square PNG.');
 console.log('Static output checks passed.');

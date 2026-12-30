@@ -20,6 +20,7 @@ export const i18n = {
     "about.locLabel": "Localisation",
     "about.stat1": "Ans d’alternance à l’obtention du diplôme",
     "about.stat2": "TOEIC / 990",
+    "about.toeicDetails": "Voir le résultat TOEIC",
     "about.stat3": "Cycle Ingénieur EFREI",
     "about.passionsTag": "Engagement & passions",
     "about.passionsTitle": "Bénévolat, CTF & sport",
@@ -29,11 +30,21 @@ export const i18n = {
     "journey.tabExp": "Expérience",
     "journey.tabEdu": "Formation",
     "certs.tag": "Certifications",
-    "certs.title": "Cloud & Cybersécurité",
+    "certs.title": "Cloud, cybersécurité & anglais",
+    "certs.toeic.title": "TOEIC Listening & Reading",
+    "certs.status.earned": "Obtenu",
+    "certs.toeic.desc": "Évaluation standardisée de l’anglais utilisé dans un contexte professionnel.",
+    "certs.score": "Score",
+    "certs.issued": "Obtention",
+    "certs.validUntil": "Validité jusqu’au",
+    "certs.toeic.request": "Demander l’attestation",
+    "certs.toeic.verify": "Voir l’attestation",
+    "certs.toeic.requestSubject": "Demande d’attestation TOEIC",
+    "certs.csna.view": "Voir le certificat",
+    "certs.newTab": " (nouvel onglet)",
     "certs.aws.badgeStatus": "SAA-C03",
-    "certs.aws.status": "En préparation",
-    "certs.aws.desc": "Préparation à la certification AWS Solutions Architect – Associate (SAA-C03). Étude de la conception d’architectures cloud, de la résilience, de la sécurité et des coûts.",
-    "certs.aws.domainsLabel": "Domaines étudiés",
+    "certs.status.inProgress": "En préparation",
+    "certs.aws.desc": "Préparation à la conception d’architectures cloud AWS sécurisées, résilientes et optimisées en coûts.",
     "skills.tag": "Stack & Expertise",
     "skills.title": "Technologies & Outils",
     "projects.tag": "Projets",
@@ -65,8 +76,7 @@ export const i18n = {
     "cv.line4": "• Technologies : Ansible, Docker, Jenkins, GitHub Actions",
     "cv.line5": "• Contact : rayanchouchane23@gmail.com",
     "cv.download": "Consulter mon parcours",
-    "certs.csna.status": "Obtenue",
-    "certs.csna.desc": "Certification obtenue en 2026, centrée sur l’administration et la sécurisation des réseaux.",
+    "certs.csna.desc": "Administration et sécurisation des réseaux avec les pare-feu Stormshield : filtrage, configuration réseau et accès VPN.",
     "contact.formNote": "Ce formulaire ouvre votre messagerie, sans envoyer de message automatiquement."
   },
   "en": {
@@ -89,6 +99,7 @@ export const i18n = {
     "about.locLabel": "Location",
     "about.stat1": "Years of apprenticeship by graduation",
     "about.stat2": "TOEIC / 990",
+    "about.toeicDetails": "View TOEIC result",
     "about.stat3": "EFREI Engineering Degree",
     "about.passionsTag": "Commitment & interests",
     "about.passionsTitle": "Volunteering, CTFs & sport",
@@ -98,11 +109,21 @@ export const i18n = {
     "journey.tabExp": "Experience",
     "journey.tabEdu": "Education",
     "certs.tag": "Certifications",
-    "certs.title": "Cloud & Cybersecurity",
+    "certs.title": "Cloud, cybersecurity & English",
+    "certs.toeic.title": "TOEIC Listening & Reading",
+    "certs.status.earned": "Earned",
+    "certs.toeic.desc": "Standardized assessment of English proficiency in professional settings.",
+    "certs.score": "Score",
+    "certs.issued": "Earned",
+    "certs.validUntil": "Valid until",
+    "certs.toeic.request": "Request score report",
+    "certs.toeic.verify": "View score report",
+    "certs.toeic.requestSubject": "TOEIC score report request",
+    "certs.csna.view": "View certificate",
+    "certs.newTab": " (opens in a new tab)",
     "certs.aws.badgeStatus": "SAA-C03",
-    "certs.aws.status": "In preparation",
-    "certs.aws.desc": "Preparing for the AWS Solutions Architect – Associate (SAA-C03) certification, studying cloud architecture, resilience, security and cost optimization.",
-    "certs.aws.domainsLabel": "Areas of study",
+    "certs.status.inProgress": "In preparation",
+    "certs.aws.desc": "Preparing to design secure, resilient and cost-optimized AWS cloud architectures.",
     "skills.tag": "Stack & Expertise",
     "skills.title": "Technologies & Tools",
     "projects.tag": "Projects",
@@ -134,10 +155,33 @@ export const i18n = {
     "cv.line4": "• Tech stack: Ansible, Docker, Jenkins, GitHub Actions",
     "cv.line5": "• Contact: rayanchouchane23@gmail.com",
     "cv.download": "View my experience",
-    "certs.csna.status": "Earned",
-    "certs.csna.desc": "Certification earned in 2026, focused on network administration and security.",
+    "certs.csna.desc": "Network administration and security using Stormshield firewalls: filtering, network configuration and VPN access.",
     "contact.formNote": "This form opens your mail application without sending a message automatically."
   }
+};
+
+// Score confirmed by the issuer’s results email; validity verified against the certificate.
+export const csnaData = {
+  score: 95,
+  issueDate: "2026-01-09",
+  validUntil: "2029-01-09",
+  certificateUrl: "/documents/csna.pdf",
+};
+
+// TOEIC score report confirmed by ETS Global, taken and valid through these dates.
+export const toeicData: {
+  score: number;
+  maxScore: number;
+  testDate: string;
+  validUntil: string;
+  verificationUrl: string | null;
+} = {
+  score: 850,
+  maxScore: 990,
+  testDate: "2026-10-24",
+  validUntil: "2028-10-24",
+  // The issuer's personal report includes the candidate's date of birth.
+  verificationUrl: null,
 };
 
 export const experienceData = {
