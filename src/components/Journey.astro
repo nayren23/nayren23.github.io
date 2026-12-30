@@ -1,0 +1,56 @@
+---
+import { translate, type Locale } from '../data/portfolio';
+import { experienceData, formationData } from '../data/portfolio';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<section id="parcours" class="reveal scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span  class="font-mono text-xs uppercase tracking-widest text-[#9f1239] dark:text-[#fda4af] block mb-1">{t("journey.tag")}</span>
+          <h2  class="font-display text-2xl sm:text-3xl font-bold tracking-tight">{t("journey.title")}</h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 self-start">
+          <button type="button" data-tab="experience" aria-controls="tab-experience" aria-pressed="true"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm">{t("journey.tabExp")}</button>
+          <button type="button" data-tab="formation" aria-controls="tab-formation" aria-pressed="false"  class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">{t("journey.tabEdu")}</button>
+        </div>
+      </div>
+
+      <!-- Tab: Expériences -->
+      <div id="tab-experience" class="tab-content space-y-4">
+        <div id="experience-list" class="relative pl-6 sm:pl-8 border-l border-zinc-200 dark:border-white/10 space-y-6">
+{experienceData[lang].map(item => (
+  <div class="relative bento-card p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40">
+    <span class:list={["absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full ring-4 ring-zinc-50 dark:ring-[#09090b]", item.active ? "bg-[#be123c] dark:bg-[#fb7185]" : "bg-zinc-400 dark:bg-zinc-600"]}></span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <h3 class="font-display text-lg font-bold">{item.role}</h3>
+      <span class:list={["font-mono text-xs px-2.5 py-1 rounded-full", item.active ? "bg-[#881337]/10 dark:bg-[#9f1239]/25 text-[#9f1239] dark:text-[#fda4af] border border-[#be123c]/25" : "bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/10"]}>{item.period}</span>
+    </div>
+    <p class="text-sm font-medium text-[#9f1239] dark:text-[#fb7185] mb-2">{item.org}</p>
+    <p class="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+  </div>
+))}
+</div>
+      </div>
+
+      <!-- Tab: Formation -->
+      <div id="tab-formation" class="tab-content hidden space-y-4">
+        <div id="formation-list" class="relative pl-6 sm:pl-8 border-l border-zinc-200 dark:border-white/10 space-y-6">
+{formationData[lang].map(item => (
+  <div class="relative bento-card p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40">
+    <span class:list={["absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full ring-4 ring-zinc-50 dark:ring-[#09090b]", item.active ? "bg-[#be123c] dark:bg-[#fb7185]" : "bg-zinc-400 dark:bg-zinc-600"]}></span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <h3 class="font-display text-lg font-bold">{item.role}</h3>
+      <span class:list={["font-mono text-xs px-2.5 py-1 rounded-full", item.active ? "bg-[#881337]/10 dark:bg-[#9f1239]/25 text-[#9f1239] dark:text-[#fda4af] border border-[#be123c]/25" : "bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/10"]}>{item.period}</span>
+    </div>
+    <p class="text-sm font-medium text-[#9f1239] dark:text-[#fb7185] mb-2">{item.org}</p>
+    <p class="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+  </div>
+))}
+</div>
+      </div>
+    </section>

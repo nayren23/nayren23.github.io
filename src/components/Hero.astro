@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { translate, type Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<section id="accueil" class="text-center flex flex-col items-center relative">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#881337]/10 dark:bg-[#9f1239]/20 border border-[#be123c]/25 dark:border-[#fb7185]/25 text-[#9f1239] dark:text-[#fda4af] font-mono text-xs font-medium mb-6 animate-fade-in-up">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e11d48] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#be123c] dark:bg-[#fb7185]"></span>
+        </span>
+        <span >{t("hero.badge")}</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] mb-4 bg-gradient-to-b from-zinc-900 via-zinc-800 to-zinc-500 dark:from-white dark:via-zinc-100 dark:to-zinc-500 bg-clip-text text-transparent">
+        Rayan Chouchane
+      </h1>
+
+      <p  class="text-lg sm:text-2xl font-medium text-[#9f1239] dark:text-[#fb7185] mb-5 font-display">{t("hero.role")}</p>
+
+      <p  class="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-9">{t("hero.subtitle")}</p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#projets" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#be123c] text-white font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#9f1239]/25 dark:shadow-[#be123c]/25">
+          <span >{t("hero.ctaProjects")}</span>
+          <Icon name="arrow-down-right" class="w-4 h-4" />
+        </a>
+
+        <button id="open-cv-btn" type="button" aria-haspopup="dialog" aria-controls="cv-modal" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/90 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 hover:border-[#be123c]/50 dark:hover:border-[#fb7185]/40 font-semibold text-sm transition backdrop-blur-md shadow-sm hover:shadow-[#9f1239]/15">
+          <Icon name="file-text" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]" />
+          <span >{t("hero.ctaCv")}</span>
+        </button>
+
+        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/5 font-medium text-sm transition">
+          <Icon name="mail" class="w-4 h-4" />
+          <span >{t("hero.ctaContact")}</span>
+        </a>
+      </div>
+    </section>
