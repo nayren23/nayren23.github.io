@@ -30,6 +30,7 @@ for (const page of pages) {
   assert.deepEqual(projectUrls, [
     'https://github.com/KuberWeaver/kuberweaver',
     'https://github.com/SPop-FR/SPop',
+    'https://github.com/nayren23/one-pue',
     'https://github.com/nayren23/UniRide-DEPLOYMENT'
   ]);
   assert.match(html, /<link rel="icon" href="\/images\/avatar\.png" type="image\/png"/);
