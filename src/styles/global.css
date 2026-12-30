@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+    /* Subtle background grid pattern */
+    .bg-grid-dark {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    }
+    .bg-grid-light {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal states */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .js-reveal .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bento card hover glow */
+    .bento-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px -12px rgba(159, 18, 57, 0.22);
+    }
+    .dark .bento-card:hover {
+      box-shadow: 0 12px 34px -10px rgba(225, 29, 72, 0.2);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(190, 18, 60, 0.7);
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } .js-reveal .reveal { opacity: 1 !important; transform: none !important; } }
+  
+:focus-visible { outline: 2px solid #fb7185; outline-offset: 3px; }
+.filter-btn[aria-pressed="true"] { @apply bg-[#9f1239] text-white dark:bg-[#be123c] shadow-sm; }
+.project-card[hidden] { display: none; }

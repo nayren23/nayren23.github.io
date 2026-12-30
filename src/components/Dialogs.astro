@@ -1,0 +1,53 @@
+---
+import { translate, type Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 p-6 sm:p-8 shadow-2xl">
+      <button id="close-project-modal" aria-label={lang === "fr" ? "Fermer" : "Close"} class="absolute top-4 right-4 p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-meta" class="font-mono text-xs text-[#9f1239] dark:text-[#fda4af] mb-2 pr-8"></div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold mb-3 pr-7"></h3>
+      <p id="modal-desc" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5"></p>
+      <p id="modal-contribution" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5"></p>
+      <p  class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">{t("modal.stackLabel")}</p>
+      <div id="modal-stack" class="flex flex-wrap gap-2 mb-6"></div>
+      <div class="flex justify-end">
+        <a href="https://github.com/nayren23" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span >{t("modal.github")}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV PREVIEW MODAL -->
+  <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 p-6 sm:p-8 shadow-2xl text-center">
+      <button id="close-cv-modal" aria-label={lang === "fr" ? "Fermer" : "Close"} class="absolute top-4 right-4 p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-[#881337]/10 border border-[#be123c]/25 text-[#9f1239] dark:text-[#fb7185] flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="file-down" class="w-6 h-6"></i>
+      </div>
+      <h3 id="cv-title" class="font-display text-xl font-bold mb-2">CV — Rayan Chouchane</h3>
+      <p  class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">{t("cv.subtitle")}</p>
+      <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/10 text-left text-xs font-mono text-zinc-600 dark:text-zinc-300 space-y-1.5 mb-6">
+        <p >{t("cv.line1")}</p>
+        <p >{t("cv.line2")}</p>
+        <p >{t("cv.line3")}</p>
+        <p>• Stack : Ansible, Docker, Jenkins, GitHub Actions</p>
+        <p>• Contact : rayanchouchane23@gmail.com</p>
+      </div>
+      <button id="cv-journey" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#881337] to-[#be123c] hover:brightness-110 text-white font-semibold text-sm transition shadow-lg shadow-[#9f1239]/25">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span >{t("cv.download")}</span>
+      </button>
+    </div>
+  </div>

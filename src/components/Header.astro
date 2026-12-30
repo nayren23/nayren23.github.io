@@ -1,0 +1,62 @@
+---
+import { translate, type Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-lg shadow-zinc-900/5 dark:shadow-black/40">
+      <!-- Brand -->
+      <a href="#accueil" class="flex items-center gap-2.5 font-display font-bold text-sm tracking-tight group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#881337] via-[#9f1239] to-[#be123c] flex items-center justify-center text-white text-xs font-mono font-semibold shadow-md shadow-[#9f1239]/30 group-hover:scale-105 transition-transform">
+          RC
+        </span>
+        <span class="hidden xl:inline">Rayan Chouchane</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#accueil"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.home")}</a>
+        <a href="#a-propos"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.about")}</a>
+        <a href="#parcours"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.journey")}</a>
+        <a href="#certifications"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.certs")}</a>
+        <a href="#competences"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.skills")}</a>
+        <a href="#projets"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.projects")}</a>
+        <a href="#contact"  class="px-3 py-1.5 rounded-full hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition">{t("nav.contact")}</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Switcher FR / EN -->
+        <a id="lang-toggle" href={lang === "fr" ? "/en/" : "/"} hreflang={lang === "fr" ? "en" : "fr"} aria-label={lang === "fr" ? "Switch to English" : "Passer en français"} class="px-2.5 py-1.5 rounded-full font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100/90 dark:bg-white/5 hover:bg-[#9f1239]/10 dark:hover:bg-[#be123c]/20 border border-zinc-200/80 dark:border-white/10 transition flex items-center gap-1.5">
+          <span class={lang === "fr" ? "text-[#9f1239] dark:text-[#fda4af]" : "text-zinc-400 dark:text-zinc-500"}>FR</span><span class="text-zinc-400">/</span><span class={lang === "en" ? "text-[#9f1239] dark:text-[#fda4af]" : "text-zinc-400 dark:text-zinc-500"}>EN</span>
+        </a>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" aria-label={lang === "fr" ? "Changer de thème" : "Change theme"} class="p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 border border-transparent hover:border-zinc-200 dark:hover:border-white/10 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label={lang === "fr" ? "Ouvrir le menu" : "Open menu"} aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-5xl mx-auto mt-2 p-4 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-zinc-200 dark:border-white/10 shadow-xl">
+      <div class="flex flex-col gap-1 text-sm font-medium">
+        <a href="#accueil"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.home")}</a>
+        <a href="#a-propos"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.about")}</a>
+        <a href="#parcours"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.journey")}</a>
+        <a href="#certifications"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.certs")}</a>
+        <a href="#competences"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.skills")}</a>
+        <a href="#projets"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.projects")}</a>
+        <a href="#contact"  class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">{t("nav.contact")}</a>
+      </div>
+    </div>
+  </header>

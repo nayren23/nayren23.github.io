@@ -1,0 +1,81 @@
+---
+import { translate, type Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<section id="contact" class="reveal scroll-mt-28">
+      <div class="flex items-center gap-3 mb-2">
+        <span  class="font-mono text-xs uppercase tracking-widest text-[#9f1239] dark:text-[#fda4af]">{t("contact.tag")}</span>
+        <div class="h-px flex-1 bg-zinc-200 dark:bg-white/10"></div>
+      </div>
+      <h2  class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-8">{t("contact.title")}</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Info Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10">
+            <p  class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-2">{t("contact.emailLabel")}</p>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <a href="mailto:rayanchouchane23@gmail.com" class="font-semibold text-sm sm:text-base hover:text-[#9f1239] dark:hover:text-[#fda4af] transition break-all">
+                rayanchouchane23@gmail.com
+              </a>
+              <button id="copy-email-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 hover:bg-[#9f1239]/15 hover:text-[#9f1239] dark:hover:text-[#fda4af] border border-zinc-200 dark:border-white/10 text-xs font-mono transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="copy-label">{t("contact.copyBtn")}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10">
+            <p  class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-2">{t("contact.locLabel")}</p>
+            <p class="font-semibold flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]"></i>
+              Paris, France
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10">
+            <p  class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-3">{t("contact.socialLabel")}</p>
+            <div class="flex gap-3">
+              <a href="https://www.linkedin.com/in/rayan-chouchane/" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-white/5 hover:border-[#be123c]/50 border border-zinc-200 dark:border-white/10 text-sm font-medium transition">
+                <i data-lucide="linkedin" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]"></i>
+                LinkedIn
+              </a>
+              <a href="https://github.com/nayren23" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-white/5 hover:border-[#be123c]/50 border border-zinc-200 dark:border-white/10 text-sm font-medium transition">
+                <i data-lucide="github" class="w-4 h-4 text-[#9f1239] dark:text-[#fb7185]"></i>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimalist Contact Form -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10">
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name"  class="block text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1.5">{t("contact.formName")}</label>
+                <input id="name" type="text" required placeholder={t("contact.formNamePh")} class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-[#be123c] text-sm transition">
+              </div>
+              <div>
+                <label for="email"  class="block text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1.5">{t("contact.formEmail")}</label>
+                <input id="email" type="email" required placeholder={t("contact.formEmailPh")} class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-[#be123c] text-sm transition">
+              </div>
+            </div>
+            <div>
+              <label for="message"  class="block text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1.5">{t("contact.formMsg")}</label>
+              <textarea id="message" rows="4" required placeholder={t("contact.formMsgPh")} class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-[#be123c] text-sm transition resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#be123c] text-white font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#9f1239]/25">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span >{t("contact.formSubmit")}</span>
+            </button>
+            <p  class="text-xs text-zinc-500 dark:text-zinc-400">{t("contact.formNote")}</p>
+          </form>
+
+        </div>
+      </div>
+    </section>

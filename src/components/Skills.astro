@@ -1,0 +1,22 @@
+---
+import { translate, type Locale } from '../data/portfolio';
+import { skillsData } from '../data/portfolio';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+---
+<section id="competences" class="reveal scroll-mt-28">
+      <div class="flex items-center gap-3 mb-2">
+        <span  class="font-mono text-xs uppercase tracking-widest text-[#9f1239] dark:text-[#fda4af]">{t("skills.tag")}</span>
+        <div class="h-px flex-1 bg-zinc-200 dark:bg-white/10"></div>
+      </div>
+      <h2  class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-8">{t("skills.title")}</h2>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">{skillsData.map(group => (
+  <div class="bento-card p-5 rounded-2xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 hover:border-[#be123c]/40">
+    <div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-[#881337]/10 dark:bg-[#9f1239]/25 text-[#9f1239] dark:text-[#fda4af] flex items-center justify-center"><i data-lucide={group.icon} class="w-4 h-4"></i></div><h3 class="font-display font-bold text-sm">{group.category[lang]}</h3></div>
+    <div class="flex flex-wrap gap-1.5">{group.items.map(item => <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-white/5">{item}</span>)}</div>
+  </div>
+))}</div>
+    </section>
