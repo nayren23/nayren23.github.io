@@ -43,7 +43,11 @@ The Stormshield logo in `public/images/certifications/stormshield.png` is the [o
 
 This is a local development candidate, not an update to the live website. Integrate it on a dedicated branch of the existing `nayren23/nayren23.github.io` repository. Preserve its license and any public URLs requiring redirects.
 
-GitHub Pages is the intended hosting provider. Configure Actions-based deployment after validating the preview. The static output is `dist/`; the custom domain is already represented by `public/CNAME`.
+GitHub Pages is the hosting provider. The workflow at `.github/workflows/portfolio.yml` installs the locked dependencies with Node.js from `.nvmrc`, audits dependencies (moderate severity and above blocks the pipeline), checks Astro templates and TypeScript, builds both language routes and verifies the static output.
+
+Pull requests targeting `main` run validation only. Pushes to `main` and manual runs on `main` can publish the validated `dist/` artifact. The deploy job has scoped Pages and OIDC permissions, and production runs are serialized.
+
+For the approved cutover, select **GitHub Actions** as the publishing source in Settings > Pages, verify the existing custom domain (`rayanchouchane.com`) and HTTPS, and restrict the `github-pages` environment to the default branch. The `public/CNAME` file documents the intended domain, but the Pages settings control the domain for an Actions deployment.
 
 Before production:
 
@@ -52,7 +56,7 @@ Before production:
 - Add the approved CV PDF and replace its preview action with a real download.
 - Add a public case-study URL for the PUE hackathon if one is available.
 - Check legacy links, accessibility, performance and metadata.
-- Add CI checks and GitHub Pages deployment without publishing until approved.
+- Verify the pull request checks before approving the production cutover.
 
 ## SEO and accessibility
 
